@@ -1,0 +1,5 @@
+{
+  "_comment": "Copy to api-key.json (gitignored) to enable in-browser live BLS fetches. Without this file, the page falls back to the bundled data/cex.json snapshot.",
+  "key": "your-bls-api-key-here",
+  "year": "2023"
+}

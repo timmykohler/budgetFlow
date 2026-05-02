@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Budget Flow — How Americans spend, by the numbers</title>
+<meta name="description" content="An interactive Sankey of US household income and spending built on Bureau of Labor Statistics Consumer Expenditure Survey data. Compare your own budget to the national average." />
+<link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <span class="dot"></span>
+    <h1>Budget Flow</h1>
+  </div>
+  <p class="tagline">How US households earn, are taxed, and spend — and how yours compares.</p>
+</header>
+
+<main>
+  <section class="controls">
+    <div class="control">
+      <label for="ageGroup">Age of head of household</label>
+      <select id="ageGroup"></select>
+    </div>
+    <div class="control">
+      <label for="incomeGroup">Income</label>
+      <select id="incomeGroup"></select>
+    </div>
+    <div class="totals" id="totals" aria-live="polite"></div>
+  </section>
+
+  <section class="chart-wrap">
+    <div id="sankey" role="img" aria-label="Sankey diagram of income, taxes, and spending"></div>
+    <p class="footnote">
+      Source: <a href="https://www.bls.gov/cex/" target="_blank" rel="noopener">BLS Consumer Expenditure Survey</a>,
+      <span id="dataYear">2023</span>. Saving is computed as income minus taxes minus expenditures and is sensitive
+      to known under-reporting in the CEX; treat it as directional, not precise.
+    </p>
+  </section>
+
+  <section class="compare" id="compare">
+    <header class="compare-head">
+      <div>
+        <h2>See how your budget compares</h2>
+        <p class="muted">Enter monthly amounts. We&rsquo;ll annualize and compare against the group selected above.</p>
+      </div>
+      <button class="primary" id="toggleCompare" aria-expanded="false" aria-controls="comparePanel">Open</button>
+    </header>
+
+    <div id="comparePanel" class="compare-panel" hidden>
+      <div class="input-grid" id="inputGrid"></div>
+      <div class="actions">
+        <button id="runCompare" class="primary">Compare</button>
+        <button id="resetCompare">Reset</button>
+        <span class="muted hint">Tip: you only need to fill in the categories you care about.</span>
+      </div>
+      <div id="compareOutput" class="compare-output"></div>
+    </div>
+  </section>
+
+  <section class="about">
+    <h2>About this tool</h2>
+    <p>
+      The Bureau of Labor Statistics runs the Consumer Expenditure Survey twice a year and publishes annual averages
+      broken down by demographics. This page reads the published series for the categories shown and renders them
+      as a Sankey so you can see how the dollars move from income through taxes to spending.
+    </p>
+    <p>
+      Data is bundled with the site as a JSON file. To refresh it, run <code>python scripts/fetch_cex.py</code>
+      with a BLS API key — the script writes <code>data/cex.json</code>, which the page loads on start. See the
+      <a href="https://github.com/" target="_blank" rel="noopener">repo README</a> for full instructions.
+    </p>
+    <p class="muted small">
+      Suppressed estimates: BLS withholds any estimate with a relative standard error of 25% or higher.
+      For thinly sampled groups (e.g., the youngest age bracket crossed with the lowest income quintile),
+      some categories will be missing or zero.
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Built with <a href="https://d3js.org/" target="_blank" rel="noopener">D3</a> and <a href="https://github.com/d3/d3-sankey" target="_blank" rel="noopener">d3-sankey</a>. Data: BLS, public domain. Code: MIT.</p>
+</footer>
+
+<script src="vendor/d3.min.js"></script>
+<script src="vendor/d3-sankey.min.js"></script>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+# Live API key — never commit
+data/api-key.json
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor
+.DS_Store
+.idea/
+.vscode/
